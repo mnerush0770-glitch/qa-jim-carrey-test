@@ -61,6 +61,7 @@ public class QATest2 {
                 .closeDefaultBrowserSelectWindow()
                 .openLink("ru.wikipedia.org");
         wikipediaPage
+
                 .searchFor("Джим Керри")
                 .verifyAge("64 года");
 

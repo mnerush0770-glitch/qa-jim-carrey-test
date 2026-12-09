@@ -26,9 +26,8 @@ public class YandexSearchResultsPage {
 
         public YandexSearchResultsPage openLink (String webSiteName){
             $(byText("ru.wikipedia.org")).click();
-        }
 
-        return this;
+            return this;
     }
 
     public YandexSearchResultsPage switchToTrainingWindow() {

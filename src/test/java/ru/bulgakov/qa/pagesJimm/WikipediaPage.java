@@ -9,7 +9,6 @@ public class WikipediaPage {
     private final SelenideElement searchInput = $("input[name='search']");
     private final SelenideElement actorAgeSpan = $("infobox");
 
-
     public WikipediaPage searchFor(String query) {
         searchInput.setValue(query).pressEnter();
 
