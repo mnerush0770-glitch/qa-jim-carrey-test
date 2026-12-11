@@ -1,18 +1,9 @@
 package ru.bulgakov.qa;
 
-import com.codeborne.selenide.*;
 import org.openqa.selenium.chrome.ChromeOptions;
 import com.codeborne.selenide.Configuration;
 import org.junit.jupiter.api.Test;
-import ru.bulgakov.qa.pages.YandexSearchPage;
-import ru.bulgakov.qa.pages.YandexSearchResultsPage;
-import ru.bulgakov.qa.pagesJimm.WikipediaPage;
-import ru.bulgakov.qa.pagesJimm.YandexMainPage;
-
-import java.time.Duration;
-
-import static com.codeborne.selenide.Condition.visible;
-import static com.codeborne.selenide.Selectors.byText;
+import ru.bulgakov.qa.pages.*;
 
 import static com.codeborne.selenide.Selenide.*;
 
@@ -44,20 +35,16 @@ public class QATest2 {
     @Test
     public void searchbiographyJimCarry() {
 
-        ChromeOptions options = new ChromeOptions();
-        options.addArguments("--disable-search-engine-choice-screen");
-        Configuration.browserCapabilities = options;
-        Configuration.holdBrowserOpen = true;
-
+        //Configuration.holdBrowserOpen = true;
         YandexMainPage yandexMainPage = new YandexMainPage();
-        YandexSearchResultsPage yandexSearchResultsPage = new YandexSearchResultsPage();
+        YandexSearchResultsPages yandexSearchResultsPages = new YandexSearchResultsPages();
         WikipediaPage wikipediaPage = new WikipediaPage();
 
         open("https://ya.ru/");
         yandexMainPage
                 .search("Википедия")
                 .submit();
-        yandexSearchResultsPage
+        WikipediaPage wikipediaPage1 = yandexSearchResultsPages
                 .closeDefaultBrowserSelectWindow()
                 .openLink("ru.wikipedia.org");
         wikipediaPage

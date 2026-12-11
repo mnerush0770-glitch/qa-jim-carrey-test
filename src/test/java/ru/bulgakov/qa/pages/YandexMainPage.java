@@ -1,4 +1,4 @@
-package ru.bulgakov.qa.pagesJimm;
+package ru.bulgakov.qa.pages;
 
 import com.codeborne.selenide.SelenideElement;
 
