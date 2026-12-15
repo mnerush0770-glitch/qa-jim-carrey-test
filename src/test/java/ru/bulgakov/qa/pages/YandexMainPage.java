@@ -12,7 +12,6 @@ public class YandexMainPage {
    searchInput.setValue(query);
 
     return this;
-
 }
     public YandexMainPage submit() {
         submitButton.click();

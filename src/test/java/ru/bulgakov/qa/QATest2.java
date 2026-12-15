@@ -21,7 +21,7 @@ public class QATest2 {
         yaSearch
                 .search("bulgakov qa")
                 .submit()
-                .closeDefaultBrowserSelectWindow()
+                . closeDefaultBrowserSelectWindow()
                 .openLink("ivanbulgakovqa.ru")
                 .clickPrice()
                 .switchToTrainingWindow()
@@ -33,7 +33,7 @@ public class QATest2 {
 
 
     @Test
-    public void searchbiographyJimCarry() {
+    public void shouldVerifyCarreyAgeIs64() {
 
         //Configuration.holdBrowserOpen = true;
         YandexMainPage yandexMainPage = new YandexMainPage();
