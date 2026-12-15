@@ -14,7 +14,6 @@ public class WikipediaPage {
 
         return this;
     }
-
     public WikipediaPage verifyAge(String expectedAge) {
         infobox.shouldHave(Condition.partialText(expectedAge));
         return this;

@@ -1,35 +1,34 @@
 package ru.bulgakov.qa.pages;
 
 import com.codeborne.selenide.ClickOptions;
-import com.codeborne.selenide.Condition;
+import com.codeborne.selenide.Selenide;
 import com.codeborne.selenide.SelenideElement;
-
+import java.time.Duration;
+import com.codeborne.selenide.Condition;
 import static com.codeborne.selenide.Selenide.$x;
 import static com.codeborne.selenide.Selenide.switchTo;
 
 public class YandexSearchResultsPages {
 
     public YandexSearchResultsPages closeDefaultBrowserSelectWindow() {
+        SelenideElement closeBtn = $x("//div[contains(@class, 'DistributionButtonClose')]");
 
         SelenideElement cancelBtn = $x("//input[@value='cancel']");
 
         if (cancelBtn.exists()) {
-            // 3. Кликаем через JavaScript
+            // Кликаем через JavaScript
             cancelBtn.click(ClickOptions.usingJavaScript());
 
-            // Ждем, чтобы интерфейс обновился
-            com.codeborne.selenide.Selenide.sleep(1000);
-
-            // 4. Если вылезает крестик, закрываем и его
-            SelenideElement closeBtn = $x("//div[contains(@class, 'DistributionButtonClose')]");
-            if (closeBtn.exists()) {
+            if (closeBtn.is(Condition.exist, Duration.ofSeconds(3))) {
                 closeBtn.click(ClickOptions.usingJavaScript());
             }
 
-        SelenideElement continueBtn = $x("//button[contains(., 'Продолжить')]");
-        if (continueBtn.exists()) {
-            continueBtn.click(ClickOptions.usingJavaScript());
-        }
+            //  закрываем окно нажимая крестик
+            closeBtn = Selenide.$x("//div[contains(@class, 'DistributionButtonClose')]");
+            if (closeBtn.exists()) {
+                closeBtn.click(ClickOptions.usingJavaScript());
+
+            }
         }
         return this;
     }
